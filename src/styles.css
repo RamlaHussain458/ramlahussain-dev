@@ -63,3 +63,9 @@ footer .copy{max-width:1000px;margin:32px auto 0;padding-top:18px;border-top:1px
 .skills img,.skills svg{width:22px;height:22px;object-fit:contain}
 .contact .aside{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .aside img{width:100%;max-width:300px;height:auto;margin-bottom:20px}.aside h2{margin-bottom:4px}.aside p{margin:0 0 12px}
+
+footer{background:var(--soft);color:var(--ink)}
+footer .name{color:var(--p)}
+footer h3,footer a{color:var(--ink)}
+footer a:hover{color:var(--p)}
+footer .copy{border-top-color:#8884}
