@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { FaEnvelope, FaPaperPlane } from 'react-icons/fa6';
-import SocialLinks from './SocialLinks.jsx';
+import { FaEnvelope, FaLocationDot, FaLanguage, FaPaperPlane } from 'react-icons/fa6';
 import { email } from '../data.js';
 
 export default function Contact() {
@@ -32,10 +31,19 @@ export default function Contact() {
       <div className="contact">
         <div className="aside">
           <h2>Get in touch</h2>
-          <p>Have a role, a project or a question? Send me a message. I speak Tamil, English and Sinhala.</p>
-          <p><FaEnvelope aria-hidden="true" /> <a href={`mailto:${email}`}>{email}</a></p>
-          <button type="button" onClick={copy}>{copied ? 'Email copied' : 'Copy email'}</button>
-          <SocialLinks />
+          <p>Have a role, a project or a question? Fill in the form, or email me directly.</p>
+          <ul>
+            <li>
+              <FaEnvelope aria-hidden="true" />
+              <div>
+                <b>Email</b>
+                <a href={`mailto:${email}`}>{email}</a>
+                <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+              </div>
+            </li>
+            <li><FaLocationDot aria-hidden="true" /><div><b>Based in</b>Sri Lanka</div></li>
+            <li><FaLanguage aria-hidden="true" /><div><b>Languages</b>Tamil, English and Sinhala</div></li>
+          </ul>
         </div>
         <form onSubmit={send}>
           <div className="pair">

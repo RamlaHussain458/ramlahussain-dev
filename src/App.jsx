@@ -2,7 +2,7 @@ import Nav from './components/Nav.jsx';
 import Projects from './components/Projects.jsx';
 import Activity from './components/Activity.jsx';
 import Contact from './components/Contact.jsx';
-import SocialLinks from './components/SocialLinks.jsx';
+import Footer from './components/Footer.jsx';
 import useGitHub from './useGitHub.js';
 import Skills from './components/Skills.jsx';
 import Medium from './components/Medium.jsx';
@@ -25,7 +25,6 @@ export default function App() {
               <a className="btn solid" href="#work">See my projects</a>
               <a className="btn" href="#contact">Contact me</a>
             </div>
-            <SocialLinks />
           </div>
           <div className="photo">
             <img src="/ramla.jpg" width="440" height="440" alt="Portrait of Ramla Hussain" />
@@ -71,10 +70,7 @@ export default function App() {
 
         <Contact />
       </main>
-      <footer>
-        <SocialLinks />
-        © {new Date().getFullYear()} Ramla Hussain
-      </footer>
+      <Footer />
       <a className="btn top" href="#home" aria-label="Back to top">↑</a>
     </>
   );
