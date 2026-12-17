@@ -1,4 +1,4 @@
-:root{--bg:#ece8f7;--card:#f7f4fd;--line:#d8cef0;--ink:#282239;--muted:#5d5672;--p:#6d38d9;--soft:#ddd4f1;--l0:#e2dbf3;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#ece8f7;--card:#f7f4fd;--line:#d8cef0;--ink:#282239;--muted:#5d5672;--p:#6d38d9;--soft:#ddd4f1;--l0:#f0ebfb;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15111f;--card:#211b31;--line:#352c52;--ink:#f0ecfa;--muted:#b7aed0;--p:#b595ff;--soft:#32284d;--l0:#2d2741;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#15111f;--card:#211b31;--line:#352c52;--ink:#f0ecfa;--muted:#b7aed0;--p:#b595ff;--soft:#32284d;--l0:#2d2741;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
@@ -79,3 +79,49 @@ nav[aria-label=Main] .menu{display:none}
   nav[aria-label=Main].open>a:not(.logo){display:block}
 }
 #activity .count{margin:0 0 18px}#activity .scroll{margin-bottom:10px}#activity .btn{display:inline-block;margin-top:8px}#writing>p:last-child{margin-top:28px}
+
+/* ---------- Depth system: raised cards, debossed inputs and graph well ---------- */
+:root{--hi:#ffffffd9;--sh1:#3b1d7a14;--sh2:#3b1d7a33;--well:#3b1d7a1f;--wellbg:#ddd4f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hi:#ffffff0f;--sh1:#00000040;--sh2:#00000073;--well:#00000066;--wellbg:#15111f}}
+:root[data-theme=dark]{--hi:#ffffff0f;--sh1:#00000040;--sh2:#00000073;--well:#00000066;--wellbg:#15111f}
+
+.soft,.contact,dialog{box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--sh1),0 16px 32px -16px var(--sh2)}
+.skills li{box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--sh1),0 6px 12px -6px var(--sh2)}
+#do .soft:hover,#writing .soft:hover{box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--sh1),0 22px 36px -16px var(--sh2)}
+nav[aria-label=Main]{border-bottom:1px solid var(--line)}
+
+/* Project tiles: top highlight, bottom edge, soft coloured glow; text aligned the same in every tile */
+.card{display:flex;flex-direction:column;align-items:flex-start;box-shadow:inset 0 1px 0 #ffffff47,inset 0 -3px 0 #0000002e,0 16px 26px -14px var(--c)}
+.card code{margin-bottom:auto;padding-bottom:14px}
+
+/* Filter chips: raised when off, pressed in when on */
+.row>button:not([aria-pressed=true]){background:var(--card);box-shadow:inset 0 1px 0 var(--hi),0 2px 5px -1px var(--sh2)}
+button[aria-pressed=true]{box-shadow:inset 0 3px 6px #00000059}
+.btn:not(.solid):not(.top){box-shadow:inset 0 1px 0 var(--hi),0 2px 5px -1px var(--sh2)}
+.btn:active,button:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #0000004d}
+
+/* Form fields look pressed in */
+input,textarea{border:1px solid var(--line);box-shadow:inset 0 2px 5px var(--well);transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--p)}
+
+/* Graph sits in a debossed well */
+#activity .scroll{background:var(--wellbg);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:inset 0 2px 6px var(--well)}
+
+/* Skip link for keyboard users */
+.skip{position:fixed;left:12px;top:-120px;z-index:30;background:var(--p);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 12px)}
+
+/* Touch devices: comfortable 44px tap targets */
+@media(pointer:coarse){
+  button,.btn{min-height:44px}
+  .soft a:not(.btn),.aside a,footer a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* Phones: tighter spacing, less scrolling */
+@media(max-width:700px){
+  section{padding:40px 16px}
+  h2{font-size:1.9rem;margin-bottom:16px}
+  .soft{padding:20px}
+  .card{min-height:150px}
+  #activity .scroll{padding:12px}
+}
