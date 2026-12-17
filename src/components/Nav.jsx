@@ -12,6 +12,7 @@ function savedTheme() {
 export default function Nav() {
   const [theme, setTheme] = useState(savedTheme);
   const [active, setActive] = useState('');
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (!theme) return;
@@ -34,12 +35,15 @@ export default function Nav() {
   };
 
   return (
-    <nav aria-label="Main">
+    <nav aria-label="Main" className={open ? 'open' : undefined}>
       <a className="logo" href="#home">Ramla Hussain</a>
       {items.map(([id, label]) => (
-        <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined}>{label}</a>
+        <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined} onClick={() => setOpen(false)}>{label}</a>
       ))}
       <button type="button" onClick={toggle} aria-label="Switch light or dark theme">◐</button>
+      <button type="button" className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+        {open ? '✕' : '☰'}
+      </button>
     </nav>
   );
 }

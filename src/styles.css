@@ -69,3 +69,11 @@ footer .name{color:var(--p)}
 footer h3,footer a{color:var(--ink)}
 footer a:hover{color:var(--p)}
 footer .copy{border-top-color:#8884}
+
+nav[aria-label=Main] .menu{display:none}
+@media(max-width:860px){
+  nav[aria-label=Main]{flex-wrap:wrap;overflow:visible;gap:0 10px}
+  nav[aria-label=Main] .menu{display:block}
+  nav[aria-label=Main]>a:not(.logo){display:none;order:1;width:100%;padding:10px 2px}
+  nav[aria-label=Main].open>a:not(.logo){display:block}
+}
