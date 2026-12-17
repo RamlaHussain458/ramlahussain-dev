@@ -42,9 +42,6 @@ button,.btn,.chips code{transition:transform .15s,background .15s}button:hover,.
 dialog[open]{animation:rise .25s ease-out}
 #activity .soft{text-align:center}.graph{margin-inline:auto}
 
-.skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-.skills li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;background:var(--card);border-radius:16px;font-weight:700;font-size:.9rem;text-align:center}
-.skills svg{font-size:2rem;color:var(--p)}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 50px #3b1d7a29}
 .contact .aside{background:var(--soft);padding:clamp(24px,4vw,44px);overflow-wrap:anywhere}
 .contact form{padding:clamp(24px,4vw,44px)}
@@ -52,13 +49,6 @@ dialog[open]{animation:rise .25s ease-out}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
 .trap{position:absolute;left:-9999px}
 .row .btn{display:inline-flex;align-items:center;gap:8px}
-.skills span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff}
-.skills img{width:36px;height:36px;object-fit:contain}.skills span svg{font-size:2rem}
-.contact .aside{display:flex;flex-direction:column;justify-content:center}
-.aside ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
-.aside li{display:flex;gap:14px;padding:16px;background:var(--card);border-radius:16px}
-.aside li>svg{flex:none;font-size:1.3rem;color:var(--p);margin-top:4px}
-.aside li b{display:block}.aside li a{margin-right:10px}.aside li button{padding:2px 12px;font-size:.8rem}
 footer{background:#21173a;color:#d9d0ef;padding:48px 20px 80px}
 footer .cols{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px}
 footer .name{font:2.4rem Sacramento,cursive;color:#fff;margin:0}
@@ -68,3 +58,8 @@ footer a{color:#d9d0ef;text-decoration:none;padding:3px 0}footer a:hover{color:#
 .socials{display:flex;flex-direction:column;align-items:flex-start}
 .socials a{display:inline-flex;align-items:center;gap:10px}
 footer .copy{max-width:1000px;margin:32px auto 0;padding-top:18px;border-top:1px solid #ffffff26;font-size:.9rem}
+.skills{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.skills li{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--card);border-radius:30px;font-weight:700;font-size:.9rem}
+.skills img,.skills svg{width:22px;height:22px;object-fit:contain}
+.contact .aside{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.aside img{width:100%;max-width:300px;height:auto;margin-bottom:20px}.aside h2{margin-bottom:4px}.aside p{margin:0 0 12px}

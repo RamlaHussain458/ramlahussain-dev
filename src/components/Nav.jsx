@@ -35,7 +35,7 @@ export default function Nav() {
 
   return (
     <nav aria-label="Main">
-      <a className="logo" href="#home">Ramla</a>
+      <a className="logo" href="#home">Ramla Hussain</a>
       {items.map(([id, label]) => (
         <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined}>{label}</a>
       ))}

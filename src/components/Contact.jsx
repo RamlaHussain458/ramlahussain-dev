@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { FaEnvelope, FaLocationDot, FaLanguage, FaPaperPlane } from 'react-icons/fa6';
+import { FaPaperPlane } from 'react-icons/fa6';
 import { email } from '../data.js';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
-  const [copied, setCopied] = useState(false);
 
   const send = async (e) => {
     e.preventDefault();
@@ -24,26 +23,14 @@ export default function Contact() {
     }
   };
 
-  const copy = () => navigator.clipboard.writeText(email).then(() => setCopied(true), () => {});
-
   return (
     <section id="contact">
       <div className="contact">
         <div className="aside">
+          <img src="/contact.svg" alt="" width="320" height="240" />
           <h2>Get in touch</h2>
-          <p>Have a role, a project or a question? Fill in the form, or email me directly.</p>
-          <ul>
-            <li>
-              <FaEnvelope aria-hidden="true" />
-              <div>
-                <b>Email</b>
-                <a href={`mailto:${email}`}>{email}</a>
-                <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
-              </div>
-            </li>
-            <li><FaLocationDot aria-hidden="true" /><div><b>Based in</b>Sri Lanka</div></li>
-            <li><FaLanguage aria-hidden="true" /><div><b>Languages</b>Tamil, English and Sinhala</div></li>
-          </ul>
+          <p>I’d love to hear from you.</p>
+          <a href={`mailto:${email}`}>{email}</a>
         </div>
         <form onSubmit={send}>
           <div className="pair">
