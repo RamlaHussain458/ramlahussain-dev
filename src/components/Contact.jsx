@@ -1,35 +1,58 @@
 import { useState } from 'react';
+import { FaEnvelope, FaPaperPlane } from 'react-icons/fa6';
+import SocialLinks from './SocialLinks.jsx';
 import { email } from '../data.js';
 
 export default function Contact() {
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
-  const [copyLabel, setCopyLabel] = useState('Copy email address');
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  const [status, setStatus] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const copy = async () => {
+  const send = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus('sending');
     try {
-      await navigator.clipboard.writeText(email);
-      setCopyLabel('Email address copied');
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      setStatus('sent');
     } catch {
-      setCopyLabel('Select the address above to copy it');
+      setStatus('failed');
     }
   };
 
+  const copy = () => navigator.clipboard.writeText(email).then(() => setCopied(true), () => {});
+
   return (
     <section id="contact">
-      <h2>Say hello</h2>
-      <div className="grid">
-        <div>
-          <p>Have a question or an idea? Write to me. I speak Tamil, English and Sinhala.</p>
-          <p><a href={`mailto:${email}`}>{email}</a></p>
-          <button type="button" onClick={copy}>{copyLabel}</button>
+      <div className="contact">
+        <div className="aside">
+          <h2>Get in touch</h2>
+          <p>Have a role, a project or a question? Send me a message. I speak Tamil, English and Sinhala.</p>
+          <p><FaEnvelope aria-hidden="true" /> <a href={`mailto:${email}`}>{email}</a></p>
+          <button type="button" onClick={copy}>{copied ? 'Email copied' : 'Copy email'}</button>
+          <SocialLinks />
         </div>
-        <div className="soft">
-          <label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} /></label>
-          <label>Message<textarea rows={5} value={message} onChange={(e) => setMessage(e.target.value)} /></label>
-          <a className="btn solid" href={mailto}>Open in my email app</a>
-        </div>
+        <form onSubmit={send}>
+          <div className="pair">
+            <label>Your name<input name="name" autoComplete="name" maxLength={100} required /></label>
+            <label>Your email<input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
+          </div>
+          <label>Subject<input name="subject" maxLength={150} required /></label>
+          <label>Message<textarea name="message" rows={6} maxLength={4000} required /></label>
+          <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <button className="solid" disabled={status === 'sending'}>
+            <FaPaperPlane aria-hidden="true" /> {status === 'sending' ? 'Sending' : 'Send message'}
+          </button>
+          <p role="status">
+            {status === 'sent' && 'Message sent. Thank you!'}
+            {status === 'failed' && `Your message was not sent. Please email ${email} instead.`}
+          </p>
+        </form>
       </div>
     </section>
   );

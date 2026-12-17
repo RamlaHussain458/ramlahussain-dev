@@ -4,7 +4,9 @@ import Activity from './components/Activity.jsx';
 import Contact from './components/Contact.jsx';
 import SocialLinks from './components/SocialLinks.jsx';
 import useGitHub from './useGitHub.js';
-import { skills, awsBuilder } from './data.js';
+import Skills from './components/Skills.jsx';
+import Medium from './components/Medium.jsx';
+import { awsBuilder } from './data.js';
 
 export default function App() {
   const { projects, activity } = useGitHub();
@@ -41,10 +43,7 @@ export default function App() {
 
         <Projects projects={projects} />
 
-        <section id="skills">
-          <h2>Skills</h2>
-          <div className="chips">{skills.map((s) => <code key={s}>{s}</code>)}</div>
-        </section>
+        <Skills />
 
         <Activity {...activity} />
 
@@ -57,6 +56,7 @@ export default function App() {
               <p>How IMDSv2 helps block credential theft, and how to enforce it without breaking workloads.</p>
               <a href="https://builder.aws.com/content/3JDJF5gEb0gcbgerE1eD1ZH4TDK/enforce-imdsv2-on-every-ec2-instance-heres-why" target="_blank" rel="noopener noreferrer">Read the article</a>
             </article>
+            <Medium />
           </div>
           <p><a className="btn" href={awsBuilder} target="_blank" rel="noopener noreferrer">View all on AWS Builder Center</a></p>
         </section>

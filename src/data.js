@@ -56,3 +56,7 @@ export const projects = [
 ];
 
 export const skills = ["Java", "JavaScript", "TypeScript", "Python", "SQL", "Spring Boot", "Jakarta EE", "Hibernate", "Node.js", "React", "React Native", "Android", "MySQL", "Firebase", "DynamoDB", "AWS", "Docker", "Terraform", "GitHub Actions", "Linux", "JUnit", "Mockito", "JMeter"];
+
+// Your Medium username without the @. Leave empty to hide Medium.
+export const mediumUser = 'hussainramla1';
+export const medium = mediumUser && `https://medium.com/@${mediumUser}`;

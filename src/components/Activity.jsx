@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { github } from '../data.js';
 
-export default function Activity({ total, when, days }) {
+export default function Activity({ total, when, days, live }) {
   const scroller = useRef(null);
   useEffect(() => { scroller.current.scrollLeft = 9999; }, [days]);
 
@@ -17,7 +17,8 @@ export default function Activity({ total, when, days }) {
             ))}
           </div>
         </div>
-        <a href={github} target="_blank" rel="noopener noreferrer">See the live graph on GitHub</a>
+        <a href={github} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <p><small>{live ? 'Live from GitHub' : 'Showing a saved copy'}</small></p>
       </div>
     </section>
   );

@@ -1,10 +1,11 @@
-import { FaGithub, FaLinkedin, FaAws } from 'react-icons/fa6';
-import { github, linkedin, awsBuilder } from '../data.js';
+import { FaGithub, FaLinkedin, FaAws, FaMedium } from 'react-icons/fa6';
+import { github, linkedin, awsBuilder, medium } from '../data.js';
 
 const links = [
   { label: 'GitHub', href: github, Icon: FaGithub },
   { label: 'LinkedIn', href: linkedin, Icon: FaLinkedin },
   { label: 'AWS Builder Center', href: awsBuilder, Icon: FaAws },
+  ...(medium ? [{ label: 'Medium', href: medium, Icon: FaMedium }] : []),
 ];
 
 export default function SocialLinks() {

@@ -48,3 +48,12 @@ footer{border-top:1px solid var(--soft);text-align:center;padding:28px 20px 72px
 .socials a:hover{background:var(--soft);transform:translateY(-2px)}
 footer .socials{justify-content:center;margin:0 0 16px}footer .socials a{margin:0}
 
+.skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.skills li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;background:var(--card);border-radius:16px;font-weight:700;font-size:.9rem;text-align:center}
+.skills svg{font-size:2rem;color:var(--p)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 50px #3b1d7a29}
+.contact .aside{background:var(--soft);padding:clamp(24px,4vw,44px);overflow-wrap:anywhere}
+.contact form{padding:clamp(24px,4vw,44px)}
+.contact label{display:block;font-weight:700;font-size:.9rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.trap{position:absolute;left:-9999px}

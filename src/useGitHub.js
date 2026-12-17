@@ -38,7 +38,7 @@ export default function useGitHub() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
       .then(({ activity, repos }) => setData({
         projects: repos.length ? repos.map(toProject) : savedProjects,
-        activity: { ...activity, when: 'in the last year' },
+        activity: { ...activity, when: 'in the last year', live: true },
       }))
       .catch(() => {});
     return () => controller.abort();
