@@ -1,4 +1,4 @@
-:root{--bg:#f2effa;--card:#fff;--ink:#282239;--muted:#5d5672;--p:#6d38d9;--soft:#e7defc;--l0:#e3deef;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f2effa;--card:#e3dcf2;--ink:#282239;--muted:#5d5672;--p:#6d38d9;--soft:#e7defc;--l0:#e3deef;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15111f;--card:#211b31;--ink:#f0ecfa;--muted:#b7aed0;--p:#b595ff;--soft:#32284d;--l0:#2d2741;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#15111f;--card:#211b31;--ink:#f0ecfa;--muted:#b7aed0;--p:#b595ff;--soft:#32284d;--l0:#2d2741;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
