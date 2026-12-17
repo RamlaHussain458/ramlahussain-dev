@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { projects as savedProjects } from './data.js';
+import { projects as savedProjects, palette as colors } from './data.js';
 import { total, period, levels } from './activity.js';
-
-const colors = ['#5b2bb5', '#41308f', '#8a3a9e', '#6d45c4', '#33245e', '#70327d', '#4f46a8'];
 
 // Topic names on GitHub are lowercase, so these restore the proper spelling.
 const labels = {

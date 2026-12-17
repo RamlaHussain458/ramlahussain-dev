@@ -3,6 +3,9 @@ export const github = 'https://github.com/RamlaHussain458';
 export const linkedin = 'https://www.linkedin.com/in/ramla-hussain-86a562262';
 export const awsBuilder = 'https://builder.aws.com/community/@ramlahussain';
 
+// Card colours. Each project's colour must be one of these (styles.css defines them as [data-c]).
+export const palette = ['#5b2bb5', '#41308f', '#8a3a9e', '#6d45c4', '#33245e', '#70327d', '#4f46a8'];
+
 export const projects = [
   {
     name: "URL Shortener on AWS",

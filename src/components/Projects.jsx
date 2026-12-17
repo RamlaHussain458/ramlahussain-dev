@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaGithub } from 'react-icons/fa6';
-import { github } from '../data.js';
+import { github, palette } from '../data.js';
+
+const shade = (color) => Math.max(0, palette.indexOf(color));
 
 export default function Projects({ projects }) {
   // The eight most used technologies become the filter buttons.
@@ -32,7 +34,7 @@ export default function Projects({ projects }) {
             key={p.repo}
             type="button"
             className={filter === 'All' || p.tech.includes(filter) ? 'card' : 'card dim'}
-            style={{ '--c': p.color }}
+            data-c={shade(p.color)}
             onClick={() => setOpen(p)}
           >
             <b>{p.name}</b>

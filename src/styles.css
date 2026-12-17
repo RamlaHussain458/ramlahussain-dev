@@ -18,6 +18,7 @@ section{max-width:1040px;margin:auto;padding:56px 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 .soft{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 10px 30px #3b1d7a1a}
 .card{border:0;border-radius:14px;color:#fff;text-align:left;padding:26px 22px;min-height:180px;background:repeating-linear-gradient(90deg,#0000 0 18px,#0002 18px 24px),var(--c);transition:.2s}
+.card[data-c="0"]{--c:#5b2bb5}.card[data-c="1"]{--c:#41308f}.card[data-c="2"]{--c:#8a3a9e}.card[data-c="3"]{--c:#6d45c4}.card[data-c="4"]{--c:#33245e}.card[data-c="5"]{--c:#70327d}.card[data-c="6"]{--c:#4f46a8}
 .card:hover{transform:translateY(-5px)}.card b{display:block;font:800 1.5rem/1.25 Raleway,sans-serif;margin-bottom:12px}.card.dim{opacity:.2}
 code{font:.82rem 'Fira Code',monospace}.card code{display:block;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips code{background:var(--soft);padding:8px 14px;border-radius:12px}

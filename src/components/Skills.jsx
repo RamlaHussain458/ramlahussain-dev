@@ -31,7 +31,7 @@ export default function Skills() {
           const [Icon, color] = others[s] ?? [FaDatabase, '#336791'];
           return (
             <li key={s}>
-              {logos[s] ? <img src={logos[s]} alt="" /> : <Icon color={color} aria-hidden="true" />}
+              {logos[s] ? <img src={logos[s]} alt="" /> : <Icon fill={color} aria-hidden="true" />}
               {s}
             </li>
           );
