@@ -1,4 +1,4 @@
-:root{--bg:#ece8f7;--card:#f7f4fd;--line:#d8cef0;--ink:#282239;--muted:#5d5672;--p:#6d38d9;--soft:#ddd4f1;--l0:#f0ebfb;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#ece8f7;--card:#f7f4fd;--line:#d8cef0;--ink:#282239;--muted:#5d5672;--p:#6d38d9;--soft:#ddd4f1;--l0:#e8e1f7;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15111f;--card:#211b31;--line:#352c52;--ink:#f0ecfa;--muted:#b7aed0;--p:#b595ff;--soft:#32284d;--l0:#2d2741;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#15111f;--card:#211b31;--line:#352c52;--ink:#f0ecfa;--muted:#b7aed0;--p:#b595ff;--soft:#32284d;--l0:#2d2741;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
@@ -81,9 +81,9 @@ nav[aria-label=Main] .menu{display:none}
 #activity .count{margin:0 0 18px}#activity .scroll{margin-bottom:10px}#activity .btn{display:inline-block;margin-top:8px}#writing>p:last-child{margin-top:28px}
 
 /* ---------- Depth system: raised cards, debossed inputs and graph well ---------- */
-:root{--hi:#ffffffd9;--sh1:#3b1d7a14;--sh2:#3b1d7a33;--well:#3b1d7a1f;--wellbg:#ddd4f1}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hi:#ffffff0f;--sh1:#00000040;--sh2:#00000073;--well:#00000066;--wellbg:#15111f}}
-:root[data-theme=dark]{--hi:#ffffff0f;--sh1:#00000040;--sh2:#00000073;--well:#00000066;--wellbg:#15111f}
+:root{--hi:#ffffffd9;--sh1:#3b1d7a14;--sh2:#3b1d7a33;--well:#3b1d7a1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hi:#ffffff0f;--sh1:#00000040;--sh2:#00000073;--well:#00000066}}
+:root[data-theme=dark]{--hi:#ffffff0f;--sh1:#00000040;--sh2:#00000073;--well:#00000066}
 
 .soft,.contact,dialog{box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--sh1),0 16px 32px -16px var(--sh2)}
 .skills li{box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--sh1),0 6px 12px -6px var(--sh2)}
@@ -104,8 +104,6 @@ button[aria-pressed=true]{box-shadow:inset 0 3px 6px #00000059}
 input,textarea{border:1px solid var(--line);box-shadow:inset 0 2px 5px var(--well);transition:border-color .15s}
 input:focus,textarea:focus{border-color:var(--p)}
 
-/* Graph sits in a debossed well */
-#activity .scroll{background:var(--wellbg);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:inset 0 2px 6px var(--well)}
 
 /* Skip link for keyboard users */
 .skip{position:fixed;left:12px;top:-120px;z-index:30;background:var(--p);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;text-decoration:none}
@@ -123,5 +121,17 @@ input:focus,textarea:focus{border-color:var(--p)}
   h2{font-size:1.9rem;margin-bottom:16px}
   .soft{padding:20px}
   .card{min-height:150px}
-  #activity .scroll{padding:12px}
 }
+
+/* ---------- GitHub activity: full-width graph, legend, left-aligned ---------- */
+#activity .soft{text-align:left}
+#activity .count{margin:0 0 16px}
+#activity .scroll{padding:0 0 10px;margin:0}
+#activity .graph{grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(12px,1fr);gap:4px;width:100%;min-width:800px;margin-inline:0}
+#activity .graph i{aspect-ratio:1;border-radius:4px}
+#activity .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:8px}
+#activity .foot .btn{margin:0}
+.legend{display:flex;align-items:center;gap:4px;font-size:.82rem;color:var(--muted)}
+.legend span{margin-inline:4px}
+.legend i{width:13px;height:13px;border-radius:4px;background:var(--l0)}
+.legend .l1{background:#c9aef7}.legend .l2{background:#a67cf0}.legend .l3{background:#7e48de}.legend .l4{background:#52219f}

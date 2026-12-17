@@ -17,7 +17,12 @@ export default function Activity({ total, when, days }) {
             ))}
           </div>
         </div>
-        <a className="btn" href={github} target="_blank" rel="noopener noreferrer" aria-label="See full profile on GitHub">See full profile</a>
+        <div className="foot">
+          <div className="legend" aria-hidden="true">
+            <span>Less</span>{[0, 1, 2, 3, 4].map((l) => <i key={l} className={`l${l}`} />)}<span>More</span>
+          </div>
+          <a className="btn" href={github} target="_blank" rel="noopener noreferrer" aria-label="See full profile on GitHub">See full profile</a>
+        </div>
       </div>
     </section>
   );
