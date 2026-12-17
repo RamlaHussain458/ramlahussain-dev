@@ -13,8 +13,9 @@ export default function App() {
 
   return (
     <>
+      <a className="skip" href="#main">Skip to content</a>
       <Nav />
-      <main>
+      <main id="main">
         <section className="hero" id="home">
           <div>
             <p>Hello, I’m</p>
