@@ -1,0 +1,3 @@
+Contact: mailto:hussainramla1@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://ramlahussain.dev/.well-known/security.txt

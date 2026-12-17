@@ -1,0 +1,25 @@
+{
+  "name": "ramlahussain-dev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/nunito-sans": "^5.3.1",
+    "@fontsource/raleway": "^5.3.1",
+    "@fontsource/sacramento": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "wrangler": "^4.175.0"
+  }
+}
