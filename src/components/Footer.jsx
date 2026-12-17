@@ -19,7 +19,7 @@ export default function Footer() {
           <SocialLinks />
         </div>
       </div>
-      <p className="copy">© {new Date().getFullYear()} Ramla Hussain</p>
+      <p className="copy" suppressHydrationWarning>© {new Date().getFullYear()} Ramla Hussain</p>
     </footer>
   );
 }

@@ -19,7 +19,7 @@ export default function App() {
           <div>
             <p>Hello, I’m</p>
             <h1>Ramla <span>Hussain</span></h1>
-            <h3>Backend and cloud developer</h3>
+            <p className="role">Backend and cloud developer</p>
             <p>Final-year Software Engineering student in Sri Lanka. I enjoy building reliable backends and running them in the cloud.</p>
             <div className="row">
               <a className="btn solid" href="#work">See my projects</a>
@@ -27,7 +27,7 @@ export default function App() {
             </div>
           </div>
           <div className="photo">
-            <img src="/ramla.jpg" width="440" height="440" alt="Portrait of Ramla Hussain" />
+            <img src="/ramla.jpg" width="440" height="440" alt="Portrait of Ramla Hussain, backend and cloud developer" fetchPriority="high" />
           </div>
         </section>
 
