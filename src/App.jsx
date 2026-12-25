@@ -6,10 +6,12 @@ import Footer from './components/Footer.jsx';
 import useGitHub from './useGitHub.js';
 import Skills from './components/Skills.jsx';
 import Medium from './components/Medium.jsx';
+import useReveal from './useReveal.js';
 import { awsBuilder } from './data.js';
 
 export default function App() {
   const { projects, activity } = useGitHub();
+  useReveal();
 
   return (
     <>
