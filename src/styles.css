@@ -135,3 +135,7 @@ input:focus,textarea:focus{border-color:var(--p)}
 .legend span{margin-inline:4px}
 .legend i{width:13px;height:13px;border-radius:4px;background:var(--l0)}
 .legend .l1{background:#c9aef7}.legend .l2{background:#a67cf0}.legend .l3{background:#7e48de}.legend .l4{background:#52219f}
+
+[data-wait] {
+  opacity: 0;
+}
